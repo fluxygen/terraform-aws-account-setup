@@ -87,7 +87,7 @@ resource "aws_iam_policy" "cloudwatch_iam_policy" {
 
 # CloudTrail S3 bucket
 resource "aws_kms_key" "cloudtrail_bucket_key" {
-  count = var.enable_cloudtrail ? 1 : 0
+  count = var.enable_cloudtrail && var.cloudtrail_bucket == "" ? 1 : 0
 
   description             = "This key is used to encrypt bucket objects"
   enable_key_rotation     = true
