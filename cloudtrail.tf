@@ -91,7 +91,7 @@ resource "aws_kms_key" "cloudtrail_bucket_key" {
 
   description             = "This key is used to encrypt bucket objects"
   enable_key_rotation     = true
-  deletion_window_in_days = 10
+  deletion_window_in_days = 30
 }
 
 resource "aws_s3_bucket" "cloudtrail_bucket" {
